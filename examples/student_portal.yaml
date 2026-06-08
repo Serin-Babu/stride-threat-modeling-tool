@@ -1,0 +1,45 @@
+application:
+  name: Student Portal
+  description: Web application for students, teachers, and admins
+  type: web_application
+
+components:
+  frontend:
+    framework: React
+    public_access: true
+
+  backend:
+    framework: Flask
+    api_type: REST
+    public_api: true
+
+  database:
+    type: PostgreSQL
+    stores_sensitive_data: true
+    data_types:
+      - student_records
+      - email_addresses
+      - grades
+
+  authentication:
+    method: JWT
+    user_login: true
+    admin_login: true
+
+  authorization:
+    roles:
+      - student
+      - teacher
+      - admin
+
+  admin_panel:
+    enabled: true
+    access_url: /admin
+
+  logging:
+    enabled: true
+
+  deployment:
+    environment: cloud
+    provider: AWS
+    internet_facing: true

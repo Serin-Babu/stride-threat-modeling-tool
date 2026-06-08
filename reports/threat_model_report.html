@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>STRIDE Threat Model Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        h1, h2 {
+            color: #2c3e50;
+        }
+
+        .section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        .finding {
+            border-left: 5px solid #555;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #fafafa;
+        }
+
+        .High {
+            border-left-color: #c0392b;
+        }
+
+        .Medium {
+            border-left-color: #f39c12;
+        }
+
+        .Low {
+            border-left-color: #27ae60;
+        }
+
+        .risk-box {
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>STRIDE Threat Model Report</h1>
+
+    <div class="section">
+        <h2>Application</h2>
+        <p><strong>Name:</strong> Student Portal</p>
+    </div>
+
+    <div class="section">
+        <h2>Overall Risk Summary</h2>
+        <p class="risk-box">Risk Level: High</p>
+        <p>Total Risk Score: 101</p>
+        <p>High Findings: 16</p>
+        <p>Medium Findings: 7</p>
+        <p>Low Findings: 0</p>
+    </div>
+
+    <div class="section">
+        <h2>Detected Components</h2>
+        <ul>
+            <li>frontend</li>
+            <li>backend</li>
+            <li>database</li>
+            <li>authentication</li>
+            <li>authorization</li>
+            <li>admin_panel</li>
+            <li>logging</li>
+            <li>deployment</li>
+
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Potential STRIDE Threats</h2>
+        <h3>frontend</h3>
+        <ul>
+            <li>Spoofing</li>
+            <li>Tampering</li>
+            <li>Information Disclosure</li>
+        </ul>
+        <h3>backend</h3>
+        <ul>
+            <li>Tampering</li>
+            <li>Information Disclosure</li>
+            <li>Denial of Service</li>
+        </ul>
+        <h3>database</h3>
+        <ul>
+            <li>Information Disclosure</li>
+            <li>Tampering</li>
+            <li>Denial of Service</li>
+        </ul>
+        <h3>authentication</h3>
+        <ul>
+            <li>Spoofing</li>
+            <li>Information Disclosure</li>
+            <li>Elevation of Privilege</li>
+        </ul>
+        <h3>authorization</h3>
+        <ul>
+            <li>Elevation of Privilege</li>
+            <li>Tampering</li>
+        </ul>
+        <h3>admin_panel</h3>
+        <ul>
+            <li>Spoofing</li>
+            <li>Elevation of Privilege</li>
+            <li>Information Disclosure</li>
+        </ul>
+        <h3>logging</h3>
+        <ul>
+            <li>Repudiation</li>
+            <li>Information Disclosure</li>
+        </ul>
+        <h3>deployment</h3>
+        <ul>
+            <li>Information Disclosure</li>
+            <li>Tampering</li>
+            <li>Denial of Service</li>
+        </ul>
+
+    </div>
+
+    <div class="section">
+        <h2>Generated Findings</h2>
+
+        <div class="finding High">
+            <h3>MFA is disabled</h3>
+            <p><strong>Component:</strong> authentication</p>
+            <p><strong>STRIDE Category:</strong> Spoofing</p>
+            <p><strong>Severity:</strong> High</p>
+            <p><strong>Threat:</strong> Attackers may impersonate legitimate users because multi-factor authentication is not enabled.</p>
+            <p><strong>Recommendation:</strong> Enable MFA for all user accounts.</p>
+        </div>
+
+        <div class="finding High">
+            <h3>Passwords are not salted and hashed</h3>
+            <p><strong>Component:</strong> authentication</p>
+            <p><strong>STRIDE Category:</strong> Information Disclosure</p>
+            <p><strong>Severity:</strong> High</p>
+            <p><strong>Threat:</strong> If passwords are stored insecurely, attackers may recover user credentials after a database breach.</p>
+            <p><strong>Recommendation:</strong> Store passwords using strong salted hashing algorithms such as bcrypt, Argon2, or PBKDF2.</p>
+        </div>
+
+        <div class="finding Medium">
+            <h3>Password complexity is not enforced</h3>
+            <p><strong>Component:</strong> authentication</p>
+            <p><strong>STRIDE Category:</strong> Spoofing</p>
+            <p><strong>Severity:</strong> Medium</p>
+            <p><strong>Threat:</strong> Weak passwords may allow attackers to guess or brute-force user accounts.</p>
+            <p><strong>Recommendation:</strong> Enforce a strong password policy with minimum length and complexity requirements.</p>
+        </div>
+
+        <div class="finding High">
+            <h3>Password reset link does not expire</h3>
+            <p><strong>Component:</strong> authentication</p>
+            <p><strong>STRIDE Category:</strong> Spoofing</p>
+            <p><strong>Severity:</strong> High</p>
+            <p><strong>Threat:</strong> Attackers may reuse old reset links to take over user accounts.</p>
+            <p><strong>Recommendation:</strong> Ensure reset links expire after a short time.</p>
+        </div>
+
+        <div class="finding Medium">
+            <h3>Password reset link is not single-use</h3>
+            <p><strong>Component:</strong> authentication</p>
+            <p><strong>STRIDE Category:</strong> Spoofing</p>
+            <p><strong>Severity:</strong> Medium</p>
+            <p><strong>Threat:</strong> Reusable reset links may allow repeated unauthorized account reset attempts.</p>
+            <p><strong>Recommendation:</strong> Make password reset links single-use.</p>
+        </div>
+
+        <div class="finding High">
+            <h3>Input validation is missing</h3>
+            <p><strong>Component:</strong> backend</p>
+            <p><strong>STRIDE Category:</strong> Tampering</p>
+            <p><strong>Severity:</strong> High</p>
+            <p><strong>Threat:</strong> Attackers may submit malicious input that changes application behavior or data.</p>
+            <p><strong>Recommendation:</strong> Validate and sanitize all user input on the server side.</p>
+        </div>
+
+        <div class="finding High">
+            <h3>Database queries are not parameterized</h3>
+            <p><strong>Component:</strong> backend</p>
+            <p><strong>STRIDE Category:</strong> Tampering</p>
+            <p><strong>Severity:</strong> High</p>
+            <p><strong>Threat:</strong> The application may be vulnerable to SQL injection attacks.</p>
+            <p><strong>Recommendation:</strong> Use parameterized queries or prepared statements.</p>
+        </div>
+
+        <div class="finding Medium">
+            <h3>Detailed error messages are exposed</h3>
+            <p><strong>Component:</strong> backend</p>
+            <p><strong>STRIDE Category:</strong> Information Disclosure</p>
+            <p><strong>Severity:</strong> Medium</p>
+            <p><strong>Threat:</strong> Error messages may expose stack traces, file paths, or framework details to attackers.</p>
+            <p><strong>Recommendation:</strong> Show generic error messages to users and log detailed errors securely on the server.</p>
+        </div>
+
+        <div class="finding High">
+            <h3>Database access is not restricted</h3>
+            <p><strong>Component:</strong> database</p>
+            <p><strong>STRIDE Category:</strong> Information Disclosure</p>
+            <p><strong>Severity:</strong> High</p>
+            <p><strong>Threat:</strong> Unauthorized users or services may access sensitive database records.</p>
+            <p><strong>Recommendation:</strong> Restrict database access using network controls and least privilege database accounts.</p>
+        </div>
+
+        <div class="finding Medium">
+            <h3>Database resource monitoring is disabled</h3>
+            <p><strong>Component:</strong> database</p>
+            <p><strong>STRIDE Category:</strong> Denial of Service</p>
+            <p><strong>Severity:</strong> Medium</p>
+            <p><strong>Threat:</strong> Database overload or abnormal resource usage may go undetected.</p>
+            <p><strong>Recommendation:</strong> Enable database monitoring and alerting for CPU, memory, connections, and slow queries.</p>
+        </div>
+
+        <div class="finding High">
+            <h3>Server-side authorization checks are missing</h3>
+            <p><strong>Component:</strong> authorization</p>
+            <p><strong>STRIDE Category:</strong> Elevation of Privilege</p>
+            <p><strong>Severity:</strong> High</p>
+            <p><strong>Threat:</strong> Attackers may bypass client-side checks and access protected resources directly.</p>
+            <p><strong>Recommendation:</strong> Perform authorization checks on the server for every protected action.</p>
+        </div>
+
+        <div class="finding High">
+            <h3>Normal users can access admin-only functions</h3>
+            <p><strong>Component:</strong> authorization</p>
+            <p><strong>STRIDE Category:</strong> Elevation of Privilege</p>
+            <p><strong>Severity:</strong> High</p>
+            <p><strong>Threat:</strong> Regular users may perform administrative actions without proper privileges.</p>
+            <p><strong>Recommendation:</strong> Restrict admin-only functions to authorized admin roles.</p>
+        </div>
+
+        <div class="finding High">
+            <h3>Protected routes do not check permissions</h3>
+            <p><strong>Component:</strong> authorization</p>
+            <p><strong>STRIDE Category:</strong> Elevation of Privilege</p>
+            <p><strong>Severity:</strong> High</p>
+            <p><strong>Threat:</strong> Users may access protected routes without proper authorization.</p>
+            <p><strong>Recommendation:</strong> Check permissions on every protected route.</p>
+        </div>
+
+        <div class="finding High">
+            <h3>Admin authorization checks are missing</h3>
+            <p><strong>Component:</strong> admin_panel</p>
+            <p><strong>STRIDE Category:</strong> Elevation of Privilege</p>
+            <p><strong>Severity:</strong> High</p>
+            <p><strong>Threat:</strong> Users may gain unauthorized access to administrative functionality.</p>
+            <p><strong>Recommendation:</strong> Enforce server-side authorization checks before allowing admin actions.</p>
+        </div>
+
+        <div class="finding High">
+            <h3>Admin panel is vulnerable to force browsing</h3>
+            <p><strong>Component:</strong> admin_panel</p>
+            <p><strong>STRIDE Category:</strong> Elevation of Privilege</p>
+            <p><strong>Severity:</strong> High</p>
+            <p><strong>Threat:</strong> Attackers may access admin pages directly by guessing or entering admin URLs.</p>
+            <p><strong>Recommendation:</strong> Protect every admin route with authentication and authorization checks.</p>
+        </div>
+
+        <div class="finding High">
+            <h3>Admin MFA is not required</h3>
+            <p><strong>Component:</strong> admin_panel</p>
+            <p><strong>STRIDE Category:</strong> Spoofing</p>
+            <p><strong>Severity:</strong> High</p>
+            <p><strong>Threat:</strong> Attackers who obtain admin credentials may access privileged functionality.</p>
+            <p><strong>Recommendation:</strong> Require MFA for all admin accounts.</p>
+        </div>
+
+        <div class="finding High">
+            <h3>Sensitive admin data is accessible to non-admin users</h3>
+            <p><strong>Component:</strong> admin_panel</p>
+            <p><strong>STRIDE Category:</strong> Information Disclosure</p>
+            <p><strong>Severity:</strong> High</p>
+            <p><strong>Threat:</strong> Non-admin users may view sensitive reports or administrative data.</p>
+            <p><strong>Recommendation:</strong> Restrict sensitive admin data to authorized admin roles only.</p>
+        </div>
+
+        <div class="finding High">
+            <h3>Audit logging is disabled</h3>
+            <p><strong>Component:</strong> logging</p>
+            <p><strong>STRIDE Category:</strong> Repudiation</p>
+            <p><strong>Severity:</strong> High</p>
+            <p><strong>Threat:</strong> Users may deny sensitive actions because there is no audit trail.</p>
+            <p><strong>Recommendation:</strong> Enable audit logging for authentication, authorization, and sensitive operations.</p>
+        </div>
+
+        <div class="finding Medium">
+            <h3>Admin actions are not logged</h3>
+            <p><strong>Component:</strong> logging</p>
+            <p><strong>STRIDE Category:</strong> Repudiation</p>
+            <p><strong>Severity:</strong> Medium</p>
+            <p><strong>Threat:</strong> Administrators may perform sensitive actions without traceability.</p>
+            <p><strong>Recommendation:</strong> Log all sensitive administrative actions.</p>
+        </div>
+
+        <div class="finding Medium">
+            <h3>Log access is not protected</h3>
+            <p><strong>Component:</strong> logging</p>
+            <p><strong>STRIDE Category:</strong> Information Disclosure</p>
+            <p><strong>Severity:</strong> Medium</p>
+            <p><strong>Threat:</strong> Unauthorized users may read sensitive log data.</p>
+            <p><strong>Recommendation:</strong> Restrict log access to authorized users only.</p>
+        </div>
+
+        <div class="finding High">
+            <h3>Session cookie is missing HttpOnly</h3>
+            <p><strong>Component:</strong> frontend</p>
+            <p><strong>STRIDE Category:</strong> Information Disclosure</p>
+            <p><strong>Severity:</strong> High</p>
+            <p><strong>Threat:</strong> JavaScript may access session cookies if HttpOnly is not enabled, increasing the risk of cookie theft through XSS.</p>
+            <p><strong>Recommendation:</strong> Set the HttpOnly flag on session cookies.</p>
+        </div>
+
+        <div class="finding High">
+            <h3>HTTPS is disabled</h3>
+            <p><strong>Component:</strong> deployment</p>
+            <p><strong>STRIDE Category:</strong> Information Disclosure</p>
+            <p><strong>Severity:</strong> High</p>
+            <p><strong>Threat:</strong> Sensitive information may be intercepted during network communication.</p>
+            <p><strong>Recommendation:</strong> Enable HTTPS across the entire application.</p>
+        </div>
+
+        <div class="finding Medium">
+            <h3>Deployment-level rate limiting is disabled</h3>
+            <p><strong>Component:</strong> deployment</p>
+            <p><strong>STRIDE Category:</strong> Denial of Service</p>
+            <p><strong>Severity:</strong> Medium</p>
+            <p><strong>Threat:</strong> The application may be more vulnerable to high-volume request attacks.</p>
+            <p><strong>Recommendation:</strong> Enable deployment-level rate limiting using a proxy, WAF, or gateway.</p>
+        </div>
+
+    </div>
+
+</body>
+</html>
